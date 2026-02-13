@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pinterest Clone</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background-color: #f7f7f7;
+        }
+
+        header {
+            background-color: white;
+            padding: 12px 24px;
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .header-content {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .logo {
+            font-size: 24px;
+            font-weight: bold;
+            color: #e60023;
+        }
+
+        .search-bar {
+            flex: 1;
+            max-width: 400px;
+        }
+
+        .search-bar input {
+            width: 100%;
+            padding: 10px 16px;
+            border: 1px solid #ddd;
+            border-radius: 24px;
+            background-color: #f0f0f0;
+            outline: none;
+            font-size: 14px;
+        }
+
+        .search-bar input:focus {
+            background-color: white;
+            border-color: #999;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 20px auto;
+            padding: 0 24px;
+        }
+
+        .masonry {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(236px, 1fr));
+            gap: 16px;
+        }
+
+        .pin {
+            background-color: white;
+            border-radius: 16px;
+            overflow: hidden;
+            cursor: pointer;
+            transition: transform 0.2s, box-shadow 0.2s;
+            position: relative;
+        }
+
+        .pin:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 8px 16px rgba(0, 0, 0, 0.15);
+        }
+
+        .pin-image {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+            background-color: #e0e0e0;
+        }
+
+        .pin-content {
+            padding: 12px;
+        }
+
+        .pin-title {
+            font-size: 14px;
+            font-weight: 500;
+            margin-bottom: 4px;
+            color: #333;
+        }
+
+        .pin-description {
+            font-size: 12px;
+            color: #767676;
+            margin-bottom: 8px;
+            line-height: 1.4;
+        }
+
+        .pin-footer {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .pin-avatar {
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            background-color: #ddd;
+        }
+
+        .save-btn {
+            background-color: #e60023;
+            color: white;
+            border: none;
+            padding: 8px 16px;
+            border-radius: 24px;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background-color 0.2s;
+        }
+
+        .save-btn:hover {
+            background-color: #ad081b;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="header-content">
+            <div class="logo">📌 Pinterest</div>
+            <div class="search-bar">
+                <input type="text" placeholder="Search pins...">
+            </div>
+        </div>
+    </header>
+
+    <div class="container">
+        <div class="masonry">
+            <div class="pin">
+                <img src="https://via.placeholder.com/236x300?text=Pin+1" alt="Pin 1" class="pin-image">
+                <div class="pin-content">
+                    <div class="pin-title">Beautiful Landscape</div>
+                    <div class="pin-description">Explore nature photography and travel inspirations</div>
+                    <div class="pin-footer">
+                        <div class="pin-avatar"></div>
+                        <button class="save-btn">Save</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="pin">
+                <img src="https://via.placeholder.com/236x280?text=Pin+2" alt="Pin 2" class="pin-image">
+                <div class="pin-content">
+                    <div class="pin-title">Design Inspiration</div>
+                    <div class="pin-description">Modern UI/UX design trends and ideas</div>
+                    <div class="pin-footer">
+                        <div class="pin-avatar"></div>
+                        <button class="save-btn">Save</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="pin">
+                <img src="https://via.placeholder.com/236x320?text=Pin+3" alt="Pin 3" class="pin-image">
+                <div class="pin-content">
+                    <div class="pin-title">DIY Home Decor</div>
+                    <div class="pin-description">Creative home decoration and interior design</div>
+                    <div class="pin-footer">
+                        <div class="pin-avatar"></div>
+                        <button class="save-btn">Save</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="pin">
+                <img src="https://via.placeholder.com/236x260?text=Pin+4" alt="Pin 4" class="pin-image">
+                <div class="pin-content">
+                    <div class="pin-title">Fashion Ideas</div>
+                    <div class="pin-description">Latest fashion trends and outfit inspirations</div>
+                    <div class="pin-footer">
+                        <div class="pin-avatar"></div>
+                        <button class="save-btn">Save</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="pin">
+                <img src="https://via.placeholder.com/236x310?text=Pin+5" alt="Pin 5" class="pin-image">
+                <div class="pin-content">
+                    <div class="pin-title">Food Photography</div>
+                    <div class="pin-description">Delicious recipes and food styling tips</div>
+                    <div class="pin-footer">
+                        <div class="pin-avatar"></div>
+                        <button class="save-btn">Save</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="pin">
+                <img src="https://via.placeholder.com/236x290?text=Pin+6" alt="Pin 6" class="pin-image">
+                <div class="pin-content">
+                    <div class="pin-title">Travel Guide</div>
+                    <div class="pin-description">Discover amazing travel destinations worldwide</div>
+                    <div class="pin-footer">
+                        <div class="pin-avatar"></div>
+                        <button class="save-btn">Save</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>
